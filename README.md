@@ -12,7 +12,7 @@ npm run build --prefix web
 .venv/bin/uvicorn api.app:app --host 127.0.0.1 --port 8123
 ```
 
-Open [AdYield](http://127.0.0.1:8123). On first use, the dashboard runs a synthetic two-week example through the engine. Choose **New audit** for your data. For the smaller worked example use both files in fixtures, INR, target CPA 200, 14 days, 29 November 2026, event Trial signup, unrelated phrases `careers, jobs`, and verified tracking. Review a term to dismiss it or approve a manual exclusion. Reopen a decision to undo it.
+Open [AdYield](http://127.0.0.1:8123). The landing page explains the audit rules and limitations and offers downloadable CSV headers. [Explore the sample](http://127.0.0.1:8123/?view=sample) for a synthetic two-week example or [open the dashboard](http://127.0.0.1:8123/?view=dashboard) for your latest report. Choose **New audit** for your data. For the smaller worked example use both files in fixtures, INR, target CPA 200, 14 days, 29 November 2026, event Trial signup, unrelated phrases `careers, jobs`, and verified tracking. Review a term to dismiss it or approve a manual exclusion. Reopen a decision to undo it.
 
 This is a single-user service without authentication. Keep it bound to loopback. Uploaded CSV copies are temporary. Reports, flagged terms, filenames, settings and decisions persist unencrypted in `.local/audits.sqlite3`. Stop the server before backing up or removing that file. The latest distinct import is editable. Repeating identical inputs reopens the saved result. The sample is always separate. Use one account per workspace and confirm that your latest upload contains the newest evidence before export. No Google Ads changes are made.
 

@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import "@fontsource-variable/inter";
 import "./style.css";
+import { Landing, Logo } from "./landing";
 
 type Finding = {
   campaign: string;
@@ -285,6 +286,7 @@ function Chart({
     </section>
   );
 }
+const view = new URLSearchParams(location.search).get("view");
 function App() {
   const [r, set] = useState<Report>(),
     [history, list] = useState<Entry[]>([]);
@@ -319,7 +321,24 @@ function App() {
   useEffect(() => {
     task(async () => {
       const h = await refresh();
-      open(await (await request("/" + (h[0]?.id || "demo"))).json());
+      const sample = view === "sample" || view === "example";
+      const report: Report = await (
+        await request("/" + (sample ? "demo" : h[0]?.id || "demo"))
+      ).json();
+      open(report);
+      if (view === "new") show("upload");
+      if (view === "example") {
+        const index = report.findings.findIndex(
+          (f) => f.query === "invoice software jobs",
+        );
+        if (index >= 0) show(index);
+      }
+      if (view === "new" || view === "example")
+        window.history.replaceState(
+          null,
+          "",
+          sample ? "/?view=sample" : "/?view=dashboard",
+        );
     });
   }, []);
   if (!r) return <main role="status">{err || "Loading audit…"}</main>;
@@ -406,12 +425,7 @@ function App() {
     <>
       <header>
         <nav>
-          <strong className="logo">
-            <i />
-            <i />
-            <i />
-            AdYield
-          </strong>
+          <Logo />
           <button className="active" onClick={() => window.scrollTo(0, 0)}>
             <LayoutDashboard />
             Overview
@@ -440,7 +454,7 @@ function App() {
           </button>
         </nav>
       </header>
-      <main>
+      <main className="workspace">
         <div className="row intro">
           <div>
             <div className="title">
@@ -518,9 +532,16 @@ function App() {
         </div>
         <section className="queue">
           <div className="row">
-            <h2>
-              Review queue <span>{r.findings.length}</span>
-            </h2>
+            <div>
+              <h2>
+                Review queue <span>{r.findings.length}</span>
+              </h2>
+              <p className="queueHelp">
+                {r.readonly
+                  ? "Open a term to view its evidence."
+                  : "Open a term to inspect the evidence and review your options."}
+              </p>
+            </div>
             <button
               disabled={!approved || r.readonly || busy}
               className="outline"
@@ -571,7 +592,12 @@ function App() {
               }}
             >
               <b>{item.spellings[0]}</b>
-              <span>{labels[item.reasons[0]]}</span>
+              <span>
+                {labels[item.reasons[0]]}
+                {item.approval_id && (
+                  <small className="eligible">Eligible for exclusion</small>
+                )}
+              </span>
               <b>{money(item.cost_micros)}</b>
               <span>{item.clicks}</span>
               <span>{item.events}</span>
@@ -660,8 +686,13 @@ function App() {
                 conversions
               </p>
               <p>
-                {f.days.length} mature days from {f.days[0]} through{" "}
-                {f.days.at(-1)}
+                {f.days.length === 1
+                  ? "Mature activity on " + f.days[0]
+                  : f.days.length +
+                    " mature days from " +
+                    f.days[0] +
+                    " through " +
+                    f.days.at(-1)}
               </p>
               <ul>
                 {f.reasons.map((s) => (
@@ -721,4 +752,10 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+const dashboard = ["dashboard", "new", "example", "sample"].includes(
+  view || "",
+);
+if (dashboard) document.title = "AdYield · Search term audit";
+createRoot(document.getElementById("root")!).render(
+  dashboard ? <App /> : <Landing />,
+);
