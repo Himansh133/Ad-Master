@@ -1,0 +1,14 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.12"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "adyield-core"
+version = "0.1.0"
+requires-python = ">=3.10"
+
+[project.scripts]
+adyield = "adyield.cli:main"
+
+[tool.scikit-build]
+wheel.packages = ["adyield"]

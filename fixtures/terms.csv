@@ -1,0 +1,5 @@
+day,campaign_id,ad_group_id,query,clicks,cost_micros,events
+2026-11-01,101,201,invoice software careers,60,600000000,0
+2026-11-01,101,201,free trial invoicing software,40,400000000,4
+2026-11-01,101,201,designer invoice app,100,1000000000,10
+2026-11-26,101,201,invoice app jobs,8,80000000,0

@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.18)
+project(adyield_core LANGUAGES CXX)
+find_package(Python REQUIRED COMPONENTS Interpreter Development.Module)
+find_package(pybind11 CONFIG REQUIRED)
+pybind11_add_module(adyield_core allocator.cpp metrics.cpp)
+target_compile_features(adyield_core PRIVATE cxx_std_20)
+install(TARGETS adyield_core DESTINATION .)
